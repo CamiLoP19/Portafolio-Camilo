@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janer Pacheco | Proyecto Profesional 2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .grad { background: linear-gradient(135deg, #3b82f6, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .grad-border { border-image: linear-gradient(135deg, #3b82f6, #10b981) 1; }
+        html { scroll-behavior: smooth; }
+
+        /* Timeline */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 2.5rem;
+            bottom: -1rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #10b981);
+        }
+        .timeline-item:last-child::before { display: none; }
+
+        /* Animación fade-in al scroll */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 antialiased">
+
+    <!-- NAV -->
+    <nav class="fixed w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <span class="text-lg font-bold grad">JP.</span>
+            <div class="hidden md:flex gap-6 text-sm text-slate-400">
+                <a href="#perfil" class="hover:text-blue-400 transition-colors">Perfil</a>
+                <a href="#stack" class="hover:text-blue-400 transition-colors">Stack</a>
+                <a href="#dofa" class="hover:text-blue-400 transition-colors">DOFA</a>
+                <a href="#plan" class="hover:text-blue-400 transition-colors">Plan de Acción</a>
+                <a href="#reflexion" class="hover:text-blue-400 transition-colors">Reflexión</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="min-h-screen flex items-center justify-center px-4 pt-16">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="text-blue-400 text-sm font-semibold tracking-widest uppercase mb-4">Fundamentos de Administración · UPC · 2026</p>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                Proyecto<br><span class="grad">Profesional 2027</span>
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl mb-2">Janer Pacheco</p>
+            <p class="text-slate-500 text-base max-w-xl mx-auto mb-10">
+                Ingeniero de Sistemas en formación · Especialización en Inteligencia Artificial y Ciencia de Datos
+            </p>
+            <a href="#perfil" class="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-all hover:scale-105">
+                Ver Portafolio <i class="fas fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- PERFIL -->
+    <section id="perfil" class="py-20 px-4 bg-slate-800/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 fade-in">
+                <span class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-user"></i></span>
+                Perfil Profesional
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6 fade-in">
+                <div class="md:col-span-2 bg-slate-800 rounded-2xl p-6 border border-slate-700">
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Ingeniero de Sistemas en formación con experiencia práctica en proyectos reales usando React, Tailwind y Python. Con motivación genuina hacia la <span class="text-blue-400 font-semibold">Inteligencia Artificial y la Ciencia de Datos</span>, áreas de alta demanda en el país y en las que me estoy especializando de forma autodidacta.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Me destaco por mi trabajo en proyectos universitarios reales como <span class="text-emerald-400 font-semibold">UPC Emprende</span>, donde he fortalecido mi perfil para contribuir a soluciones tecnológicas en la región.
+                    </p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 space-y-3 text-sm text-slate-300">
+                    <p class="font-semibold text-white mb-2">Datos Rápidos</p>
+                    <div class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-blue-400 w-4"></i> Valledupar, Colombia</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-university text-blue-400 w-4"></i> Universidad Popular del Cesar</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-language text-blue-400 w-4"></i> Inglés Técnico · Nivel Medio</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-lightbulb text-blue-400 w-4"></i> Participante UPC Emprende</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-3 fade-in">
+                <span class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-code"></i></span>
+                Competencias Técnicas
+            </h2>
+            <p class="text-slate-500 text-sm mb-8 fade-in">Diagnóstico de nivel actual</p>
+
+            <div class="grid md:grid-cols-2 gap-4 fade-in">
+                <!-- Competencias con barra de nivel -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 space-y-4">
+                    <p class="font-semibold text-sm text-slate-400 uppercase tracking-wide">Hard Skills</p>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Desarrollo Frontend (React, Tailwind)</span><span class="text-blue-400">Medio</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-blue-500 rounded-full" style="width:55%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Programación OO (Python, C#, JS)</span><span class="text-blue-400">Medio</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-blue-500 rounded-full" style="width:50%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Bases de datos relacionales (SQL)</span><span class="text-blue-400">Medio</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-blue-500 rounded-full" style="width:50%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>IA / Machine Learning</span><span class="text-yellow-400">En desarrollo</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-yellow-500 rounded-full" style="width:20%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Sistemas embebidos (Arduino)</span><span class="text-blue-400">Medio</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-blue-500 rounded-full" style="width:45%"></div></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 rounded-xl p-5 border border-slate-700 space-y-4">
+                    <p class="font-semibold text-sm text-slate-400 uppercase tracking-wide">Soft Skills & Otros</p>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Trabajo en equipo y gestión de proyectos</span><span class="text-emerald-400">Alto</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-emerald-500 rounded-full" style="width:80%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Aprendizaje autónomo</span><span class="text-emerald-400">Alto</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-emerald-500 rounded-full" style="width:75%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Inglés técnico</span><span class="text-blue-400">Medio</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-blue-500 rounded-full" style="width:50%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1"><span>Comunicación oral / presentaciones</span><span class="text-yellow-400">En desarrollo</span></div>
+                        <div class="h-1.5 bg-slate-700 rounded-full"><div class="h-1.5 bg-yellow-500 rounded-full" style="width:30%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chips de tecnologías -->
+            <div class="flex flex-wrap gap-3 mt-6 fade-in">
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-blue-400 transition-colors"><i class="fab fa-react text-blue-400"></i> React</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-emerald-400 transition-colors"><i class="fab fa-css3-alt text-emerald-400"></i> Tailwind CSS</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-yellow-400 transition-colors"><i class="fab fa-python text-yellow-400"></i> Python</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-purple-400 transition-colors"><i class="fas fa-code text-purple-400"></i> C#</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-blue-500 transition-colors"><i class="fas fa-database text-blue-500"></i> SQL</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-teal-400 transition-colors"><i class="fas fa-microchip text-teal-400"></i> Arduino</span>
+                <span class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-sm flex items-center gap-2 hover:border-orange-400 transition-colors"><i class="fas fa-server text-orange-400"></i> Supabase</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOFA -->
+    <section id="dofa" class="py-20 px-4 bg-slate-800/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold mb-2 flex items-center gap-3 fade-in">
+                <span class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-th"></i></span>
+                Matriz DOFA Profesional
+            </h2>
+            <p class="text-slate-500 text-sm mb-8 fade-in">Diagnóstico honesto de mi situación actual</p>
+
+            <div class="grid md:grid-cols-2 gap-4 fade-in">
+                <!-- Fortalezas -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-emerald-800/50">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                        <p class="font-bold text-emerald-400 text-sm uppercase tracking-wide">Fortalezas</p>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex gap-2"><i class="fas fa-check text-emerald-500 mt-0.5 shrink-0"></i>Experiencia práctica en proyectos reales (UPC Emprende)</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-emerald-500 mt-0.5 shrink-0"></i>Dominio de React y Tailwind CSS en proyectos reales</li>
+                        <li class="flex gap-2"><i class="fas fa-check text-emerald-500 mt-0.5 shrink-0"></i>Motivación autodidacta enfocada en IA y herramientas emergentes</li>
+                    </ul>
+                </div>
+                <!-- Debilidades -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-red-800/50">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <p class="font-bold text-red-400 text-sm uppercase tracking-wide">Debilidades</p>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex gap-2"><i class="fas fa-minus text-red-500 mt-0.5 shrink-0"></i>Ritmo de aprendizaje lento en temas nuevos y complejos</li>
+                        <li class="flex gap-2"><i class="fas fa-minus text-red-500 mt-0.5 shrink-0"></i>Alta dependencia de herramientas IA al programar</li>
+                        <li class="flex gap-2"><i class="fas fa-minus text-red-500 mt-0.5 shrink-0"></i>Dificultad para expresarme con fluidez en público</li>
+                        <li class="flex gap-2"><i class="fas fa-minus text-red-500 mt-0.5 shrink-0"></i>Inglés técnico en nivel intermedio</li>
+                    </ul>
+                </div>
+                <!-- Oportunidades -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-blue-800/50">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                        <p class="font-bold text-blue-400 text-sm uppercase tracking-wide">Oportunidades</p>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex gap-2"><i class="fas fa-arrow-up text-blue-500 mt-0.5 shrink-0"></i>Alta demanda de perfiles IA y Data Science en Colombia</li>
+                        <li class="flex gap-2"><i class="fas fa-arrow-up text-blue-500 mt-0.5 shrink-0"></i>Ecosistema de startups en crecimiento en la región Caribe</li>
+                        <li class="flex gap-2"><i class="fas fa-arrow-up text-blue-500 mt-0.5 shrink-0"></i>Certificaciones gratuitas: Google, AWS, Coursera, Kaggle</li>
+                        <li class="flex gap-2"><i class="fas fa-arrow-up text-blue-500 mt-0.5 shrink-0"></i>Programas de emprendimiento universitario (UPC Emprende)</li>
+                    </ul>
+                </div>
+                <!-- Amenazas -->
+                <div class="bg-slate-800 rounded-xl p-5 border border-yellow-800/50">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <p class="font-bold text-yellow-400 text-sm uppercase tracking-wide">Amenazas</p>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex gap-2"><i class="fas fa-exclamation text-yellow-500 mt-0.5 shrink-0"></i>Competencia de egresados de universidades con mayor trayectoria</li>
+                        <li class="flex gap-2"><i class="fas fa-exclamation text-yellow-500 mt-0.5 shrink-0"></i>Rápida evolución tecnológica que puede dejar obsoletos conocimientos actuales</li>
+                        <li class="flex gap-2"><i class="fas fa-exclamation text-yellow-500 mt-0.5 shrink-0"></i>Mercado laboral local limitado en Valledupar para perfiles de IA</li>
+                        <li class="flex gap-2"><i class="fas fa-exclamation text-yellow-500 mt-0.5 shrink-0"></i>Brecha de oportunidades entre regiones del país</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cruce estratégico -->
+            <div class="mt-8 fade-in">
+                <h3 class="text-lg font-bold mb-4 text-slate-300">Cruce Estratégico</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-700">
+                        <p class="text-xs font-bold text-emerald-400 uppercase tracking-wide mb-2">FO · Fortaleza + Oportunidad</p>
+                        <p class="text-slate-400 text-sm">Construir prototipos reales que integren React/Tailwind con herramientas de IA, validados con certificaciones gratuitas de AWS y Google para destacar en el mercado nacional.</p>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-700">
+                        <p class="text-xs font-bold text-blue-400 uppercase tracking-wide mb-2">DO · Debilidad + Oportunidad</p>
+                        <p class="text-slate-400 text-sm">Aprovechar UPC Emprende y eventos como ExpoSoftware o Hackatones para practicar presentaciones técnicas y superar el miedo escénico gradualmente.</p>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-700">
+                        <p class="text-xs font-bold text-red-400 uppercase tracking-wide mb-2">DA · Debilidad + Amenaza</p>
+                        <p class="text-slate-400 text-sm">Reducir dependencia de IA al programar practicando resolución manual de problemas, garantizando comprensión real del código ante la rápida evolución tecnológica.</p>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-700">
+                        <p class="text-xs font-bold text-yellow-400 uppercase tracking-wide mb-2">FA · Fortaleza + Amenaza</p>
+                        <p class="text-slate-400 text-sm">Usar la experiencia sólida en React y Tailwind para aplicar a trabajo remoto, superando las limitaciones del mercado laboral local de Valledupar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLAN DE ACCIÓN -->
+    <section id="plan" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold mb-2 flex items-center gap-3 fade-in">
+                <span class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-road"></i></span>
+                Plan de Acción Profesional
+            </h2>
+            <p class="text-slate-500 text-sm mb-10 fade-in">Roadmap estratégico 12 meses · 2026–2027</p>
+
+            <div class="space-y-6 fade-in">
+                <!-- Fase 1 -->
+                <div class="relative timeline-item pl-14">
+                    <div class="absolute left-0 top-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 z-10">1</div>
+                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-blue-500 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <h3 class="font-bold text-blue-400 text-lg">Lógica Core</h3>
+                            <span class="text-xs bg-blue-900/50 text-blue-300 px-2 py-1 rounded-full">Mes 1 – 4</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-3"><span class="font-semibold text-slate-200">Objetivo:</span> Disminuir el uso de IA al programar para fortalecer la lógica propia.</p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-blue-500"></i> Completar curso Python (Kaggle / fast.ai)</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-blue-500"></i> 30 problemas en LeetCode sin IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="relative timeline-item pl-14">
+                    <div class="absolute left-0 top-0 w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 z-10">2</div>
+                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-emerald-500 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <h3 class="font-bold text-emerald-400 text-lg">Portafolio y Mercado</h3>
+                            <span class="text-xs bg-emerald-900/50 text-emerald-300 px-2 py-1 rounded-full">Mes 5 – 8</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-3"><span class="font-semibold text-slate-200">Objetivo:</span> Construir portafolio sólido y explorar el mercado de trabajo remoto.</p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-500"></i> Publicar 2 proyectos propios en GitHub</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-500"></i> Postulaciones a vacantes remotas / startups</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="relative pl-14">
+                    <div class="absolute left-0 top-0 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 z-10">3</div>
+                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-yellow-500 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <h3 class="font-bold text-yellow-400 text-lg">Impacto Público</h3>
+                            <span class="text-xs bg-yellow-900/50 text-yellow-300 px-2 py-1 rounded-full">Mes 9 – 12</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-3"><span class="font-semibold text-slate-200">Objetivo:</span> Superar el miedo escénico exponiendo proyectos propios en espacios académicos.</p>
+                        <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-yellow-500"></i> Presentaciones técnicas en clase</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-yellow-500"></i> ExpoSoftware · Talento Tech · Hackatones UPC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTO DESTACADO -->
+    <section class="py-20 px-4 bg-slate-800/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 fade-in">
+                <span class="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-sm"><i class="fas fa-laptop-code"></i></span>
+                Proyecto Destacado
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6 fade-in">
+                <div class="bg-slate-900 rounded-xl p-6 border border-slate-700 hover:border-blue-500 transition-all group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-xs text-blue-400 uppercase tracking-wide mb-1">Plataforma Institucional</p>
+                            <h3 class="text-xl font-bold group-hover:text-blue-400 transition-colors">UPC Emprende</h3>
+                        </div>
+                        <i class="fas fa-rocket text-2xl text-slate-600 group-hover:text-blue-500 transition-colors"></i>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-4">Plataforma web institucional para gestión de emprendimientos universitarios. Sistema de roles (estudiantes, profesores, administradores), consumo de API REST documentada con Swagger, diseño en Figma y desarrollo con React + Tailwind.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-2 py-1 bg-blue-900/50 text-blue-300 rounded">React</span>
+                        <span class="text-xs px-2 py-1 bg-emerald-900/50 text-emerald-300 rounded">Tailwind</span>
+                        <span class="text-xs px-2 py-1 bg-orange-900/50 text-orange-300 rounded">Supabase</span>
+                        <span class="text-xs px-2 py-1 bg-purple-900/50 text-purple-300 rounded">FastAPI</span>
+                        <span class="text-xs px-2 py-1 bg-pink-900/50 text-pink-300 rounded">Figma</span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-6 border border-slate-700 border-dashed flex flex-col justify-center items-center text-center group hover:border-slate-500 transition-all">
+                    <i class="fas fa-brain text-4xl text-slate-600 mb-4 group-hover:text-blue-500 transition-colors"></i>
+                    <h3 class="text-lg font-bold text-slate-300 mb-2">En Desarrollo: Proyecto IA</h3>
+                    <p class="text-slate-500 text-sm">Construyendo bases en Python con Kaggle y fast.ai para implementar soluciones con Machine Learning.</p>
+                    <span class="mt-4 text-xs text-blue-400 border border-blue-800 px-3 py-1 rounded-full">Mes 5–8 del Plan de Acción</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REFLEXIÓN FINAL -->
+    <section id="reflexion" class="py-20 px-4">
+        <div class="max-w-3xl mx-auto text-center fade-in">
+            <h2 class="text-2xl font-bold mb-8 grad">Reflexión Final</h2>
+            <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 text-left relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-500 to-emerald-500 rounded-l-2xl"></div>
+                <p class="text-slate-300 leading-relaxed mb-4 pl-4">
+                    A través de este ejercicio descubrí que tengo una <span class="text-white font-semibold">base técnica real y una meta clara</span>: ser bueno en Inteligencia Artificial.
+                </p>
+                <p class="text-slate-300 leading-relaxed mb-4 pl-4">
+                    También identifiqué con honestidad mis mayores retos: aprendo a un ritmo lento, dependo demasiado de herramientas de IA para resolver problemas y me cuesta expresarme con confianza frente a los demás. <span class="text-blue-400">Estas no son razones para rendirse, sino puntos de partida.</span>
+                </p>
+                <p class="text-slate-300 leading-relaxed pl-4">
+                    Aprender lento no es malo si se aprende bien. Estoy convencido de que con disciplina y consistencia puedo llegar a ser el profesional en IA que me propongo ser.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-10 border-t border-slate-800 text-center">
+        <p class="text-slate-400 font-semibold mb-1">Janer Pacheco</p>
+        <p class="text-slate-600 text-sm mb-6">Ingeniería de Sistemas · Universidad Popular del Cesar · 2026</p>
+        <div class="flex justify-center gap-4 mb-6">
+            <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fab fa-linkedin-in text-sm"></i></a>
+            <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-slate-700 transition-colors"><i class="fab fa-github text-sm"></i></a>
+            <a href="mailto:tuemail@ejemplo.com" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-emerald-600 transition-colors"><i class="fas fa-envelope text-sm"></i></a>
+        </div>
+        <p class="text-slate-600 text-xs">Fundamentos de Administración · Prof. Tellys Moya · © 2026</p>
+    </footer>
+
+    <script>
+        // Fade-in al scroll
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    </script>
+
+</body>
+</html>
